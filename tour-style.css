@@ -107,6 +107,12 @@ a {
   text-decoration: underline;
 }
 
+.sidebar-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
 .sidebar-dot {
   width: 22px;
   height: 22px;
