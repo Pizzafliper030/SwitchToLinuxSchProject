@@ -12,14 +12,14 @@ const TOUR_CHAPTERS = [
     title: "Start Here",
     shortTitle: "Start Here",
     pages: [
-      { id: "desktop", title: "The Linux Desktop" },
-      { id: "icons", title: "Icons" },
-      { id: "taskbar", title: "Taskbar / Panel" },
-      { id: "menu", title: "Application Menu" },
-      { id: "files", title: "Files and Folders" },
-      { id: "windows", title: "Windows" },
-      { id: "control", title: "Settings" },
-      { id: "ending", title: "Ending Your Session" }
+      { id: "desktop", icon: "desktop_up.jpg", title: "The Linux Desktop" },
+      { id: "icons", icon: "icon_up.jpg", title: "Icons" },
+      { id: "taskbar", icon: "taskbar_up.jpg", title: "Taskbar / Panel" },
+      { id: "menu", icon: "start_up.jpg", title: "Application Menu" },
+      { id: "files", icon: "folder_up.jpg", title: "Files and Folders" },
+      { id: "windows", icon: "window_up.jpg", title: "Windows" },
+      { id: "control", icon: "control_up.jpg", title: "Settings" },
+      { id: "ending", icon: "end_up.jpg", title: "Ending Your Session" }
     ]
   },
   {
@@ -126,16 +126,29 @@ function renderSidebar(chapter, currentPageId) {
   const items = chapter.pages.map((p) => {
     const isCurrent = p.id === currentPageId;
     const classes = isCurrent ? "sidebar-link current" : "sidebar-link";
+    // pages with a picture use it, everything else gets a colored circle
+    const icon = p.icon
+      ? `<img src="pics/${p.icon}" alt="" class="sidebar-icon">`
+      : `<span class="sidebar-dot" style="background:${chapter.color}"></span>`;
     return `
       <a href="${pageUrl(chapter.id, p.id)}" class="${classes}">
-        <span class="sidebar-dot" style="background:${chapter.color}"></span>
         ${p.title}
+        ${icon}
       </a>`;
   }).join("");
 
   el.innerHTML = `
     <nav class="sidebar-nav">${items}</nav>
   `;
+
+  el.querySelectorAll(".sidebar-icon").forEach((img) => {
+    img.addEventListener("error", () => {
+      const dot = document.createElement("span");
+      dot.className = "sidebar-dot";
+      dot.style.background = chapter.color;
+      img.replaceWith(dot);
+    });
+  });
 }
 
 // Bottom bar: short labels, current chapter muted instead of highlighted
