@@ -12,7 +12,7 @@ const TOUR_CHAPTERS = [
     title: "Start Here",
     shortTitle: "Start Here",
     pages: [
-      { id: "desktop", icon: "desktop_up.jpg", title: "The Linux Desktop" },
+      { id: "desktop", icon: "window_up.jpg", title: "The Linux Desktop" },
       { id: "icons", icon: "icon_up.jpg", title: "Icons" },
       { id: "taskbar", icon: "taskbar_up.jpg", title: "Taskbar / Panel" },
       { id: "menu", icon: "start_up.jpg", title: "Application Menu" },
