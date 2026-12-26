@@ -3,4 +3,4 @@ Website: https://raw.githack.com/Pizzafliper030/SwitchToLinuxSchProject/multipag
 
 Pictures coming soon!!!
 
-Claude Sonnet 5 (medium) used to help write (only a bit i swear) :P
+my fuckass needs to stop using ai and learn some shit for myself ts is embarrassing... I'll learn in these next months I promise🥺
